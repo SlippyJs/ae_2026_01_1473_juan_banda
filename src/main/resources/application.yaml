@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: exam2
+
+  datasource:
+    url: jdbc:postgresql://localhost:5435/exam2db
+    username: exam2user
+    password: superpassword123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_yzwNALI2A
+
+server:
+  port: 8080

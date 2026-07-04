@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: exam2-postgres-emergencia
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: exam2db
+      POSTGRES_USER: exam2user
+      POSTGRES_PASSWORD: superpassword123
+    ports:
+      - "5435:5432"
+    volumes:
+      - db_data_emergencia:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exam2user -d exam2db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data_emergencia:
